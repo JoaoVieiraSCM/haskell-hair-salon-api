@@ -1,0 +1,80 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           haskell-salao-api
+version:        0.1.0.0
+description:    API REST para sistema de agendamento de salao
+homepage:       https://github.com/JoaoVieiraSCM/haskell-salao-api#readme
+bug-reports:    https://github.com/JoaoVieiraSCM/haskell-salao-api/issues
+author:         João Vitor Vieira
+maintainer:     joaovvscm@gmail.com
+copyright:      2025 João Vitor Vieira
+license:        BSD3
+build-type:     Simple
+extra-source-files:
+    README.md
+
+source-repository head
+  type: git
+  location: https://github.com/JoaoVieiraSCM/haskell-salao-api
+
+library
+  exposed-modules:
+      API
+      Models
+      Database
+      Handlers
+  other-modules:
+      Paths_haskell_salao_api
+  hs-source-dirs:
+      src
+  default-extensions:
+      OverloadedStrings
+      DeriveGeneric
+      DataKinds
+      TypeOperators
+  build-depends:
+      aeson >=2.0
+    , base >=4.7 && <5
+    , bytestring >=0.10
+    , mtl >=2.2
+    , postgresql-simple >=0.6
+    , scientific >=0.3
+    , servant >=0.19
+    , servant-server >=0.19
+    , text >=1.2
+    , time >=1.9
+    , transformers >=0.5
+    , warp >=3.3
+  default-language: Haskell2010
+
+executable haskell-salao-api-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_haskell_salao_api
+  hs-source-dirs:
+      app
+  default-extensions:
+      OverloadedStrings
+      DeriveGeneric
+      DataKinds
+      TypeOperators
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aeson >=2.0
+    , base >=4.7 && <5
+    , bytestring >=0.10
+    , haskell-salao-api
+    , mtl >=2.2
+    , postgresql-simple >=0.6
+    , scientific >=0.3
+    , servant >=0.19
+    , servant-server >=0.19
+    , text >=1.2
+    , time >=1.9
+    , transformers >=0.5
+    , warp >=3.3
+  default-language: Haskell2010
